@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurator.tech — подбор решения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9EBE6; --paper-2:#F3F4F1; --ink:#14171A; --slate:#5A625F; --rule:#C7CBC4;
+  --plot:#1B3FCC; --plot-lite:#8FA7FF; --plot-soft:rgba(27,63,204,.07);
+  --amber:#B3700A; --amber-lite:#E9B45C; --deep:#0F1317; --deep-2:#171C21;
+  --display:"Archivo",system-ui,sans-serif; --body:"Inter Tight",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --pad:clamp(20px,5vw,72px); --maxw:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--plot);display:flex;align-items:center;gap:10px;margin:0 0 18px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--rule)}
+.eyebrow.on-dark{color:var(--plot-lite)}
+.eyebrow.on-dark::after{background:rgba(255,255,255,.18)}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 112;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,54px);line-height:1.02;letter-spacing:-.02em;font-variation-settings:"wdth" 118;text-transform:uppercase}
+h2{font-size:clamp(26px,3.6vw,42px);line-height:1.06;letter-spacing:-.015em;text-transform:uppercase;font-variation-settings:"wdth" 116}
+h3{font-size:clamp(20px,2.2vw,27px);line-height:1.12;letter-spacing:-.01em}
+p{margin:0 0 1em}
+a{color:inherit}
+.lead{font-size:clamp(16px,1.4vw,19px);line-height:1.5;color:var(--slate);max-width:64ch}
+.mono{font-family:var(--mono)}
+.tag{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--rule);border-radius:2px;color:var(--slate);background:var(--paper-2)}
+.tag.blue{color:var(--plot);border-color:rgba(27,63,204,.35);background:var(--plot-soft)}
+.tag.amber{color:var(--amber);border-color:rgba(179,112,10,.35);background:rgba(179,112,10,.07)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:13px 20px;border-radius:2px;background:var(--plot);color:#fff;border:1px solid var(--plot);cursor:pointer;transition:background .18s ease,transform .18s ease}
+.btn:hover{background:#0F2FA8;transform:translateY(-1px)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,g[role="link"]:focus-visible{outline:2px solid var(--plot);outline-offset:3px}
+section{padding-top:clamp(60px,7.5vw,110px);padding-bottom:clamp(60px,7.5vw,110px)}
+
+.bar{position:sticky;top:0;z-index:50;background:rgba(233,235,230,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
+.brand{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 120;letter-spacing:-.01em;font-size:16px;text-transform:uppercase;text-decoration:none}
+.brand span{color:var(--plot)}
+.bar nav{display:flex;gap:22px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.bar nav a{text-decoration:none;color:var(--slate)}
+.bar nav a:hover{color:var(--plot)}
+@media (max-width:900px){.bar nav{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(28px,3.5vw,44px);
+  background-image:repeating-linear-gradient(to right,var(--rule) 0 1px,transparent 1px 64px),repeating-linear-gradient(to bottom,var(--rule) 0 1px,transparent 1px 64px);
+  background-position:center top}
+.hero-in{background:linear-gradient(to bottom,rgba(233,235,230,.74),rgba(233,235,230,.95))}
+.hero h1{max-width:22ch}
+.hero .lead{margin-top:20px}
+
+/* ---------- the rig (configurator) ---------- */
+.rig{display:grid;grid-template-columns:1.08fr .92fr;gap:1px;background:var(--ink);border:1px solid var(--ink);border-radius:3px;margin-top:clamp(28px,3.5vw,44px)}
+.rig-in{background:var(--paper-2);padding:clamp(20px,2.4vw,30px)}
+.rig-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:22px}
+.rig-head strong{font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 116;text-transform:uppercase;font-size:15px;letter-spacing:.01em}
+.rig-head span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+.param{border:0;padding:0;margin:0 0 22px}
+.param:last-of-type{margin-bottom:0}
+.param legend{display:flex;align-items:center;gap:10px;padding:0;margin-bottom:10px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.pnum{color:var(--plot);border:1px solid rgba(27,63,204,.35);background:var(--plot-soft);padding:2px 6px;border-radius:2px;font-size:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;font-family:var(--body);font-size:14px;line-height:1.25;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:2px;padding:11px 12px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+.opt::before{content:"";flex:0 0 auto;width:10px;height:10px;border:1px solid var(--slate);border-radius:1px;background:transparent;transition:background .15s ease,border-color .15s ease}
+.opt:hover{border-color:var(--plot)}
+.opt[aria-pressed="true"]{border-color:var(--plot);background:var(--plot-soft)}
+.opt[aria-pressed="true"]::before{background:var(--plot);border-color:var(--plot);box-shadow:inset 0 0 0 2px var(--paper-2)}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+
+/* readout */
+.readout{background:var(--deep);color:#DDE2E6;padding:clamp(20px,2.4vw,30px);display:flex;flex-direction:column}
+.ro-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.16);padding-bottom:12px;margin-bottom:20px}
+.rev{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--plot-lite);border:1px solid rgba(143,167,255,.4);padding:4px 9px;border-radius:2px}
+.ro-head .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#78838B}
+.ro-empty{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;border:1px dashed rgba(255,255,255,.22);border-radius:2px;padding:26px 22px;color:#78838B}
+.ro-empty b{display:block;font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 116;text-transform:uppercase;font-size:17px;color:#AEB6BC}
+.ro-empty p{margin:0;font-size:14px;max-width:34ch}
+.ro-body{flex:1;display:none;flex-direction:column}
+.ro-body.on{display:flex}
+.ro-name{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 116;text-transform:uppercase;font-size:clamp(19px,2.1vw,25px);line-height:1.05;color:#fff;letter-spacing:-.01em}
+.ro-price{font-family:var(--mono);font-size:clamp(19px,2vw,24px);font-weight:600;color:var(--plot-lite);margin-top:12px}
+.ro-rows{margin-top:18px;border-top:1px solid rgba(255,255,255,.12)}
+.ro-rows div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:14px;color:#C3CACF}
+.ro-rows dt,.ro-rows .k{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#78838B;padding-top:2px}
+.ro-flag{display:flex;gap:9px;margin-top:16px;font-size:13.5px;line-height:1.45;color:var(--amber-lite);background:rgba(233,180,92,.08);border-left:2px solid var(--amber-lite);padding:11px 13px}
+.ro-log{margin-top:auto;padding-top:18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:#6E7880;line-height:1.9}
+.ro-log b{color:#98A2AA;font-weight:400}
+.ro-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ro-cta .btn.ghost{color:#fff;border-color:rgba(255,255,255,.42)}
+.ro-cta .btn.ghost:hover{background:#fff;color:var(--deep)}
+@media (max-width:900px){.rig{grid-template-columns:1fr}}
+
+/* ---------- dimension scale ---------- */
+.scale{padding-top:clamp(30px,3.5vw,44px);padding-bottom:clamp(48px,6vw,80px)}
+.scale-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.scale-head .note{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate)}
+.dimline{width:100%;height:auto;display:block}
+.dimline text{font-family:var(--mono)}
+.dl-name{font-family:var(--display)!important;font-weight:700;font-variation-settings:"wdth" 118;font-size:16px;text-transform:uppercase;fill:var(--ink)}
+.dl-cap{font-size:11px;letter-spacing:.07em;fill:var(--slate)}
+.dl-price{font-size:15px;font-weight:600;fill:var(--plot)}
+.dl-delta{font-size:10.5px;letter-spacing:.06em;fill:var(--slate)}
+.dl-hit{fill:transparent;cursor:pointer}
+.dl-tick circle{fill:var(--paper);stroke:var(--ink);stroke-width:1.5;transition:fill .2s ease,stroke .2s ease}
+.dl-mark{opacity:0;transition:opacity .2s ease}
+.dl-node:hover .dl-tick circle{fill:var(--plot);stroke:var(--plot)}
+.dl-node:hover .dl-name{fill:var(--plot)}
+.dl-node.active .dl-tick circle{fill:var(--plot);stroke:var(--plot)}
+.dl-node.active .dl-name{fill:var(--plot)}
+.dl-node.active .dl-mark{opacity:1}
+.scale-cap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin:10px 0 0}
+.scale-cap b{color:var(--plot);font-weight:500}
+.scale-mobile{display:none;border-top:1px solid var(--rule)}
+.scale-mobile a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.scale-mobile a.active{background:var(--plot-soft);padding-left:10px;padding-right:10px}
+.scale-mobile b{font-family:var(--display);font-variation-settings:"wdth" 118;text-transform:uppercase;font-size:15px}
+.scale-mobile em{font-style:normal;font-family:var(--mono);font-size:13px;color:var(--plot);white-space:nowrap}
+.scale-mobile small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--slate);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+@media (max-width:820px){.dimline{display:none}.scale-mobile{display:block}}
+
+/* ---------- thesis ---------- */
+.thesis{background:var(--paper-2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.thesis-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);margin-top:34px}
+.thesis-grid div{background:var(--paper-2);padding:24px 22px 26px}
+.thesis-grid h4{margin:0 0 8px;color:var(--plot);font-family:var(--mono);font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.thesis-grid p{margin:0;font-size:15px;color:var(--slate)}
+@media (max-width:900px){.thesis-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.thesis-grid{grid-template-columns:1fr}}
+
+/* ---------- spec sheets ---------- */
+.sheet{border:1px solid var(--ink);background:var(--paper-2);border-radius:3px;margin-top:26px;overflow:hidden;transition:box-shadow .25s ease}
+.sheet.picked{box-shadow:0 0 0 3px rgba(27,63,204,.22)}
+.sheet-top{display:grid;grid-template-columns:1.5fr 1fr;gap:1px;background:var(--rule);border-bottom:1px solid var(--ink)}
+.sheet-id,.sheet-price{background:var(--paper-2);padding:26px 28px}
+.sheet-id{display:flex;flex-direction:column;justify-content:center}
+.sheet-id .idx{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--slate);margin-bottom:10px;text-transform:uppercase}
+.sheet-id h3{text-transform:uppercase;font-variation-settings:"wdth" 116}
+.sheet-id p{margin:10px 0 0;color:var(--slate);font-size:15.5px;max-width:46ch}
+.sheet-price{display:flex;flex-direction:column;justify-content:center;background:var(--plot-soft)}
+.sheet-price .amt{font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 108;font-size:clamp(24px,3vw,34px);color:var(--plot);line-height:1;letter-spacing:-.02em}
+.sheet-price .cap{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-top:12px}
+@media (max-width:820px){.sheet-top{grid-template-columns:1fr}}
+.sheet-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--rule)}
+.cell{background:var(--paper-2);padding:24px 28px 28px}
+.cell h4{font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.cell.warn h4{color:var(--amber)}
+.list{list-style:none;margin:0;padding:0;font-size:14.5px;line-height:1.45}
+.list li{position:relative;padding-left:18px;margin-bottom:8px;color:#2A2F33}
+.list li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:1px;background:var(--plot)}
+.cell.warn .list li::before{top:.5em;height:7px;width:7px;border-radius:50%;background:transparent;border:1px solid var(--amber)}
+.flow{font-family:var(--mono);font-size:12px;line-height:1.9;color:var(--ink);border-left:2px solid var(--plot);padding-left:14px;margin:0}
+.flow span{display:block}
+.flow span::before{content:"↳ ";color:var(--plot)}
+.flow span:first-child::before{content:"→ ";color:var(--plot)}
+@media (max-width:980px){.sheet-body{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){.sheet-body{grid-template-columns:1fr}}
+.sheet-foot{border-top:1px solid var(--ink);background:var(--paper);padding:16px 28px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+
+/* ---------- programs ---------- */
+.programs{background:var(--paper-2);border-top:1px solid var(--rule)}
+.prog-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:34px}
+.prog{border:1px solid var(--rule);background:var(--paper);border-radius:3px;padding:28px;transition:box-shadow .25s ease}
+.prog.picked{box-shadow:0 0 0 3px rgba(27,63,204,.22)}
+.prog h3{text-transform:uppercase;font-variation-settings:"wdth" 114;margin-bottom:8px}
+.prog > p{color:var(--slate);font-size:15.5px}
+@media (max-width:900px){.prog-grid{grid-template-columns:1fr}}
+.split{margin:22px 0 6px}
+.split-bar{display:flex;height:38px;border:1px solid var(--ink);border-radius:2px;overflow:hidden}
+.split-bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-family:var(--mono);font-size:12px;font-weight:600;color:#fff}
+.s55{flex:55;background:var(--plot)}
+.s30{flex:30;background:#3F4A55}
+.s15{flex:15;background:var(--amber)}
+.split-key{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate)}
+.split-key span{display:flex;align-items:center;gap:7px}
+.split-key b{width:9px;height:9px;border-radius:1px}
+.steps{list-style:none;counter-reset:s;margin:18px 0 0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:9px 0 9px 44px;border-top:1px solid var(--rule);font-size:14.5px}
+.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:9px;font-family:var(--mono);font-size:11px;color:var(--plot);letter-spacing:.06em}
+
+/* ---------- process ---------- */
+.process{border-top:1px solid var(--rule);background-image:repeating-linear-gradient(to bottom,var(--rule) 0 1px,transparent 1px 64px);background-color:var(--paper-2)}
+.proc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);margin-top:34px;border:1px solid var(--rule)}
+.proc-grid li{background:var(--paper-2);padding:16px 18px;list-style:none;font-size:14px;line-height:1.35;display:flex;gap:12px;align-items:flex-start}
+.proc-num{font-family:var(--mono);font-size:11px;color:var(--plot);padding-top:2px;flex:0 0 auto}
+@media (max-width:820px){.proc-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.proc-grid{grid-template-columns:1fr}}
+.notice{border-left:3px solid var(--amber);background:rgba(179,112,10,.06);padding:20px 24px;margin-top:40px}
+.notice h4{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+.notice p{margin:0;font-size:14.5px;color:var(--slate);max-width:80ch}
+
+/* ---------- request form ---------- */
+.cta{background:var(--ink);color:var(--paper)}
+.cta h2{color:#fff;max-width:17ch}
+.cta .lead{color:#98A2AA;margin-top:18px}
+.form-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:3px;margin-top:38px}
+.fpane{background:var(--deep-2);padding:clamp(22px,2.4vw,30px)}
+.fpane h4{font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#78838B;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.14)}
+.spec{font-family:var(--mono);font-size:12.5px;line-height:2;color:#C3CACF;white-space:pre-wrap;margin:0;min-height:190px}
+.spec .k{color:#6E7880}
+.spec.flash{animation:flash 1.1s ease}
+@keyframes flash{0%,100%{background:transparent}25%{background:rgba(143,167,255,.16)}}
+.field{margin-bottom:14px}
+.field label{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#78838B;margin-bottom:6px}
+.field input,.field textarea{width:100%;background:var(--deep);border:1px solid rgba(255,255,255,.18);border-radius:2px;color:#fff;font-family:var(--body);font-size:15px;padding:11px 12px;transition:border-color .15s ease}
+.field input:focus,.field textarea:focus{border-color:var(--plot-lite);outline:none}
+.field textarea{min-height:82px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.form-actions .btn.ghost{color:#fff;border-color:rgba(255,255,255,.42)}
+.form-actions .btn.ghost:hover{background:#fff;color:var(--deep)}
+.fmsg{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:var(--plot-lite);min-height:18px;margin:12px 0 0}
+.fmsg.warn{color:var(--amber-lite)}
+@media (max-width:820px){.form-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#6E767C;border-top:1px solid rgba(255,255,255,.12);padding:26px 0}
+.foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top">Configurator<span>.tech</span></a>
+    <nav>
+      <a href="#top">Подбор</a>
+      <a href="#packages">Пакеты</a>
+      <a href="#programs">Каталог</a>
+      <a href="#process">Внедрение</a>
+    </nav>
+    <a class="btn" href="#request">Оставить заявку</a>
+  </div>
+</div>
+
+<div id="top" class="hero">
+  <div class="hero-in">
+    <div class="wrap">
+      <p class="eyebrow">Software-Defined Manufacturing</p>
+      <h1>Соберите своё внедрение так же, как ваш клиент собирает продукт</h1>
+      <p class="lead">Три параметра — и вы видите уровень, стоимость, масштаб и следующий шаг. Как в наших конфигураторах: недопустимые сочетания не проходят молча, каждое изменение получает номер ревизии, итог переносится в заявку.</p>
+
+      <div class="rig" id="rig">
+        <div class="rig-in">
+          <div class="rig-head">
+            <strong>Подбор решения</strong>
+            <span id="progress">Задано 0 из 3</span>
+          </div>
+
+          <fieldset class="param">
+            <legend><span class="pnum">P1</span> Что цифровизуем</legend>
+            <div class="opts" data-param="scope">
+              <button type="button" class="opt" data-v="product" aria-pressed="false">Один продукт</button>
+              <button type="button" class="opt" data-v="category" aria-pressed="false">Одну категорию</button>
+              <button type="button" class="opt" data-v="portfolio" aria-pressed="false">Основной ассортимент</button>
+              <button type="button" class="opt" data-v="new" aria-pressed="false">Продукта ещё нет</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="param">
+            <legend><span class="pnum">P2</span> Кто вы</legend>
+            <div class="opts" data-param="role">
+              <button type="button" class="opt" data-v="maker" aria-pressed="false">Производитель со своим продуктом</button>
+              <button type="button" class="opt" data-v="enterprise" aria-pressed="false">Предприятие с дилерской сетью</button>
+              <button type="button" class="opt" data-v="investor" aria-pressed="false">Инвестор или предприниматель</button>
+              <button type="button" class="opt" data-v="capacity" aria-pressed="false">Фабрика со свободными мощностями</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="param">
+            <legend><span class="pnum">P3</span> Готовность менять процессы</legend>
+            <div class="opts" data-param="ready">
+              <button type="button" class="opt" data-v="pilot" aria-pressed="false">Хотим проверить, ничего не ломая</button>
+              <button type="button" class="opt" data-v="direction" aria-pressed="false">Перестроим одно направление</button>
+              <button type="button" class="opt" data-v="core" aria-pressed="false">Перестроим основные процессы</button>
+              <button type="button" class="opt" data-v="greenfield" aria-pressed="false">Строим процессы с нуля</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="readout">
+          <div class="ro-head">
+            <span class="lbl">Результат подбора</span>
+            <span class="rev" id="rev">Rev. —</span>
+          </div>
+
+          <div class="ro-empty" id="roEmpty">
+            <b>Конфигурация не задана</b>
+            <p>Выберите три параметра слева. Результат появится здесь и автоматически уйдёт в заявку.</p>
+          </div>
+
+          <div class="ro-body" id="roBody">
+            <div class="ro-name" id="roName"></div>
+            <div class="ro-price" id="roPrice"></div>
+            <div class="ro-rows">
+              <div><span class="k">Масштаб</span><span id="roScale"></span></div>
+              <div><span class="k">Что получаете</span><span id="roResult"></span></div>
+              <div><span class="k">Следующий шаг</span><span id="roNext"></span></div>
+            </div>
+            <div id="roFlags"></div>
+            <div class="ro-cta">
+              <button type="button" class="btn" id="toForm">Перенести в заявку</button>
+              <a class="btn ghost" id="roLink" href="#packages">Открыть карточку</a>
+            </div>
+            <div class="ro-log" id="roLog"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="scale wrap">
+  <div class="scale-head">
+    <p class="eyebrow" style="margin:0">Шкала внедрения</p>
+    <span class="note">Масштаб — количество производственно готовых моделей</span>
+  </div>
+
+  <svg class="dimline" viewBox="0 0 1200 230" role="img" aria-label="Шкала решений: Standard Model, Level 3, Level 2, Level 1">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#5A625F"/>
+      </marker>
+    </defs>
+    <line x1="60" y1="150" x2="1160" y2="150" stroke="#14171A" stroke-width="1.5"/>
+
+    <g class="dl-node" id="node-standard" role="link" tabindex="0" data-go="#standard">
+      <rect class="dl-hit" x="60" y="14" width="290" height="166"></rect>
+      <path class="dl-mark" d="M112 126 L128 126 L120 138 z" fill="#1B3FCC"/>
+      <text class="dl-name" x="120" y="44">Standard Model</text>
+      <text class="dl-cap"  x="120" y="70">1 модель · продукт</text>
+      <text class="dl-price" x="120" y="104">$1,900 – $8,800+</text>
+      <g class="dl-tick"><circle cx="120" cy="150" r="5.5"/></g>
+    </g>
+
+    <g class="dl-node" id="node-level3" role="link" tabindex="0" data-go="#level3">
+      <rect class="dl-hit" x="350" y="14" width="290" height="166"></rect>
+      <path class="dl-mark" d="M422 126 L438 126 L430 138 z" fill="#1B3FCC"/>
+      <text class="dl-name" x="430" y="44">Level 3</text>
+      <text class="dl-cap"  x="430" y="70">до 30 моделей · направление</text>
+      <text class="dl-price" x="430" y="104">$250,000</text>
+      <g class="dl-tick"><circle cx="430" cy="150" r="5.5"/></g>
+    </g>
+
+    <g class="dl-node" id="node-level2" role="link" tabindex="0" data-go="#level2">
+      <rect class="dl-hit" x="640" y="14" width="290" height="166"></rect>
+      <path class="dl-mark" d="M732 126 L748 126 L740 138 z" fill="#1B3FCC"/>
+      <text class="dl-name" x="740" y="44">Level 2</text>
+      <text class="dl-cap"  x="740" y="70">до 120 моделей · предприятие</text>
+      <text class="dl-price" x="740" y="104">$900,000</text>
+      <g class="dl-tick"><circle cx="740" cy="150" r="5.5"/></g>
+    </g>
+
+    <g class="dl-node" id="node-level1" role="link" tabindex="0" data-go="#level1">
+      <rect class="dl-hit" x="930" y="14" width="270" height="166"></rect>
+      <path class="dl-mark" d="M1042 126 L1058 126 L1050 138 z" fill="#1B3FCC"/>
+      <text class="dl-name" x="1050" y="44">Level 1</text>
+      <text class="dl-cap"  x="1050" y="70">до 120 моделей · новая компания</text>
+      <text class="dl-price" x="1050" y="104">$3,000,000 + 7% equity</text>
+      <g class="dl-tick"><circle cx="1050" cy="150" r="5.5"/></g>
+    </g>
+
+    <line x1="120" y1="188" x2="430" y2="188" stroke="#5A625F" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    <text class="dl-delta" x="275" y="181" text-anchor="middle">одна категория продуктов</text>
+    <line x1="430" y1="188" x2="740" y2="188" stroke="#5A625F" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    <text class="dl-delta" x="585" y="181" text-anchor="middle">весь основной бизнес</text>
+    <line x1="740" y1="188" x2="1050" y2="188" stroke="#5A625F" marker-start="url(#ar)" marker-end="url(#ar)"/>
+    <text class="dl-delta" x="895" y="181" text-anchor="middle">бизнес создаётся с нуля</text>
+    <line x1="120" y1="182" x2="120" y2="194" stroke="#5A625F"/>
+    <line x1="430" y1="182" x2="430" y2="194" stroke="#5A625F"/>
+    <line x1="740" y1="182" x2="740" y2="194" stroke="#5A625F"/>
+    <line x1="1050" y1="182" x2="1050" y2="194" stroke="#5A625F"/>
+    <text class="dl-delta" x="60" y="218">MODEL / CATEGORY / ENTERPRISE / COMPANY</text>
+  </svg>
+
+  <div class="scale-mobile">
+    <a href="#standard" id="m-standard"><span><b>Standard Model</b><small>1 модель · продукт</small></span><em>$1,900+</em></a>
+    <a href="#level3" id="m-level3"><span><b>Level 3</b><small>до 30 моделей · направление</small></span><em>$250,000</em></a>
+    <a href="#level2" id="m-level2"><span><b>Level 2</b><small>до 120 моделей · предприятие</small></span><em>$900,000</em></a>
+    <a href="#level1" id="m-level1"><span><b>Level 1</b><small>до 120 моделей · новая компания</small></span><em>$3,000,000</em></a>
+  </div>
+  <p class="scale-cap" id="scaleCap">Подбор не выполнен — шкала показывает всю линейку</p>
+</div>
+<section class="thesis">
+  <div class="wrap">
+    <p class="eyebrow">Что именно вы покупаете</p>
+    <h2>Не разработку, а работающий производственный маршрут</h2>
+    <div class="thesis-grid">
+      <div>
+        <h4>Продуктовая логика</h4>
+        <p>Утверждённые конструктивные правила переносятся в параметрическую систему и перестают жить в голове главного конструктора.</p>
+      </div>
+      <div>
+        <h4>Контролируемый выпуск</h4>
+        <p>Заказ вне утверждённого диапазона не уходит в цех. Он получает статус Engineering Exception Required и идёт к технологу.</p>
+      </div>
+      <div>
+        <h4>Физическая валидация</h4>
+        <p>Проект не считается сданным, пока не изготовлены тестовые изделия и не измерены допуски на вашем оборудовании.</p>
+      </div>
+      <div>
+        <h4>Измеримая приёмка</h4>
+        <p>Четыре уровня: функциональный, инженерный, производственный, операционный. Оплата привязана к принятым Milestones.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="packages" class="wrap">
+  <p class="eyebrow rv">Коммерческая линейка</p>
+  <h2 class="rv">Четыре уровня внедрения</h2>
+  <p class="lead rv" style="margin-top:18px">Начните с одной модели, оцифруйте одно направление, объедините основной бизнес предприятия или запустите новую компанию. Каждый уровень является фундаментом для следующего.</p>
+
+  <!-- STANDARD -->
+  <article id="standard" class="sheet rv">
+    <div class="sheet-top">
+      <div class="sheet-id">
+        <div class="idx">Пакет 01 · Отдельный продукт</div>
+        <h3>Standard Model</h3>
+        <p>Индивидуальная параметрическая модель вашего изделия с управляемой конструктивной, коммерческой и производственной логикой.</p>
+      </div>
+      <div class="sheet-price">
+        <div class="amt">$1,900 – $8,800+</div>
+        <div class="cap">за модель · состав по Scope of Work</div>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div class="cell">
+        <h4>Что входит</h4>
+        <ul class="list">
+          <li>Анализ конструкции продукта</li>
+          <li>Параметрическая логика и зависимости</li>
+          <li>Интерактивный конфигуратор</li>
+          <li>Диапазоны размеров, материалы, комплектующие</li>
+          <li>Правила совместимости и ограничения</li>
+          <li>Расчёт стоимости, BOM и BOS</li>
+          <li>Производственная геометрия и файлы</li>
+          <li>Базовая технологическая валидация</li>
+        </ul>
+      </div>
+      <div class="cell">
+        <h4>Выходные форматы</h4>
+        <ul class="list">
+          <li>DXF · STEP · STL · IGES · OBJ</li>
+          <li>G-code для согласованного станка</li>
+          <li>PDF и XLSX спецификации</li>
+          <li>Маркировка деталей</li>
+          <li>Производственные инструкции</li>
+        </ul>
+        <p style="margin-top:14px;font-size:13.5px;color:var(--slate)">G-code выдаётся только для валидированного Machine Profile, утверждённого постпроцессора и зафиксированной Tool Library.</p>
+      </div>
+      <div class="cell warn">
+        <h4>Не входит автоматически</h4>
+        <ul class="list">
+          <li>Интернет-магазин, CRM или ERP</li>
+          <li>Маркетинг и лидогенерация</li>
+          <li>Цифровизация всего каталога</li>
+          <li>Управление дилерской сетью</li>
+          <li>Гарантия коммерческих заказов</li>
+          <li>Передача исходного кода BeeGraphy</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="chips">
+        <span class="tag blue">Мебель</span><span class="tag blue">Кухни и шкафы</span><span class="tag blue">Металл</span>
+        <span class="tag blue">Камень</span><span class="tag blue">Фасады</span><span class="tag blue">Архитектура</span>
+      </div>
+      <span class="tag">Стоимость зависит от геометрии, CAM и числа параметров</span>
+    </div>
+  </article>
+
+  <!-- LEVEL 3 -->
+  <article id="level3" class="sheet rv">
+    <div class="sheet-top">
+      <div class="sheet-id">
+        <div class="idx">Пакет 02 · Одно продуктовое направление</div>
+        <h3>Level 3 — Digital Product Line Platform</h3>
+        <p>Рабочая цифровая производственная система для одной категории: от выбора продукта покупателем до контролируемого производственного выпуска.</p>
+      </div>
+      <div class="sheet-price">
+        <div class="amt">$250,000</div>
+        <div class="cap">до 30 моделей · одна категория</div>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div class="cell">
+        <h4>Цифровой маршрут</h4>
+        <p class="flow">
+          <span>Product Selection</span>
+          <span>Configuration</span>
+          <span>Engineering Validation</span>
+          <span>Automated Pricing</span>
+          <span>BOM / BOS</span>
+          <span>Production Geometry</span>
+          <span>Manufacturing Package</span>
+          <span>Controlled Release</span>
+        </p>
+      </div>
+      <div class="cell">
+        <h4>Что входит</h4>
+        <ul class="list">
+          <li>Business &amp; Manufacturing Assessment</li>
+          <li>ROI Baseline до начала работ</li>
+          <li>До 30 параметрических моделей</li>
+          <li>Клиентские конфигураторы и iframe-внедрение</li>
+          <li>Ценообразование, BOM и BOS</li>
+          <li>Базовое управление заказами</li>
+          <li>Обучение продаж, технологов и операторов</li>
+          <li>Пилотное производство и физическая валидация</li>
+          <li>Четырёхуровневая приёмка и передача</li>
+        </ul>
+      </div>
+      <div class="cell warn">
+        <h4>Не входит автоматически</h4>
+        <ul class="list">
+          <li>Более 30 моделей и другие направления</li>
+          <li>Замена ERP или CRM</li>
+          <li>Интеграции вне Scope of Work</li>
+          <li>Полноценный e-commerce</li>
+          <li>Маркетинг и лидогенерация</li>
+          <li>Гарантия окупаемости</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="chips">
+        <span class="tag">Кухни</span><span class="tag">Гардеробные</span><span class="tag">Столы</span>
+        <span class="tag">Акустические панели</span><span class="tag">Столешницы</span><span class="tag">Фасадные системы</span>
+      </div>
+      <span class="tag blue">Следующий шаг → Level 2</span>
+    </div>
+  </article>
+
+  <!-- LEVEL 2 -->
+  <article id="level2" class="sheet rv">
+    <div class="sheet-top">
+      <div class="sheet-id">
+        <div class="idx">Пакет 03 · Основной бизнес предприятия</div>
+        <h3>Level 2 — Digital Manufacturing OS</h3>
+        <p>Единая цифровая операционная среда: каталог, продажи, дилеры, цены, заказы, инженерная логика и подготовка производства работают с одним источником данных.</p>
+      </div>
+      <div class="sheet-price">
+        <div class="amt">$900,000</div>
+        <div class="cap">до 120 моделей · до 2 интеграций</div>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div class="cell">
+        <h4>Единый маршрут</h4>
+        <p class="flow">
+          <span>Customer / Dealer</span>
+          <span>Configuration</span>
+          <span>Engineering Validation</span>
+          <span>Pricing &amp; Quotation</span>
+          <span>Order Management</span>
+          <span>BOM / BOS</span>
+          <span>Manufacturing Package</span>
+          <span>Production Status</span>
+        </p>
+      </div>
+      <div class="cell">
+        <h4>Что входит</h4>
+        <ul class="list">
+          <li>Enterprise Assessment и ROI Baseline</li>
+          <li>Master Product Registry до 120 моделей</li>
+          <li>Конфигураторы для B2C, B2B, дилеров и продаж</li>
+          <li>Централизованное ценообразование и Price Books</li>
+          <li>Дилерский контур с изоляцией данных</li>
+          <li>Управление котировками и заказами</li>
+          <li>Business Dashboard и RBAC</li>
+          <li>Canonical Material &amp; Component Mapping</li>
+          <li>До двух интеграций при технической доступности</li>
+        </ul>
+      </div>
+      <div class="cell warn">
+        <h4>Границы пакета</h4>
+        <ul class="list">
+          <li>Оцифровывается контур Product-to-Production</li>
+          <li>Не заменяет бухгалтерию, HR и закупки</li>
+          <li>Не заменяет ERP и CRM целиком</li>
+          <li>Не обещает G-code для любого станка</li>
+          <li>Каждая площадка проходит отдельную валидацию</li>
+          <li>Очистка исторических данных — отдельный Scope</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="chips">
+        <span class="tag">Несколько категорий</span><span class="tag">Дилерская сеть</span>
+        <span class="tag">Мультиплощадочность</span><span class="tag">ERP / CRM интеграция</span>
+      </div>
+      <span class="tag blue">Приёмка до 100 реальных заказов</span>
+    </div>
+  </article>
+
+  <!-- LEVEL 1 -->
+  <article id="level1" class="sheet rv">
+    <div class="sheet-top">
+      <div class="sheet-id">
+        <div class="idx">Пакет 04 · Новая компания</div>
+        <h3>Level 1 — Business Launch</h3>
+        <p>Создание нового производственного бизнеса вокруг цифрового каталога: продуктовая стратегия, технология, производство, команда, маркетинг и продажи в одной архитектуре.</p>
+      </div>
+      <div class="sheet-price">
+        <div class="amt">$3,000,000 + 7% equity</div>
+        <div class="cap">до 120 моделей · sales support до 24 мес.</div>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div class="cell">
+        <h4>Восемь контуров бизнеса</h4>
+        <p class="flow">
+          <span>Product System</span>
+          <span>Technology System</span>
+          <span>Manufacturing System</span>
+          <span>Commercial System</span>
+          <span>Sales System</span>
+          <span>Quality System</span>
+          <span>Management System</span>
+          <span>Scaling System</span>
+        </p>
+      </div>
+      <div class="cell">
+        <h4>Что входит</h4>
+        <ul class="list">
+          <li>Market и Opportunity Assessment</li>
+          <li>Бизнес-модель, unit economics, финансовая модель</li>
+          <li>Продуктовая стратегия и launch waves</li>
+          <li>Вся применимая архитектура Level 2</li>
+          <li>Manufacturing Architecture и QA-система</li>
+          <li>CRM, sales process и маркетинговая подготовка</li>
+          <li>Формирование команды и governance</li>
+          <li>Лидогенерация и sales support до 24 месяцев</li>
+        </ul>
+      </div>
+      <div class="cell warn">
+        <h4>Финансируется отдельно</h4>
+        <ul class="list">
+          <li>Недвижимость, аренда и ремонт</li>
+          <li>Станки и складское оборудование</li>
+          <li>Сырьё и оборотный капитал</li>
+          <li>Payroll и рекламный бюджет</li>
+          <li>Налоги, страхование, лицензии</li>
+        </ul>
+        <p style="margin-top:14px;font-size:13.5px;color:var(--slate)">Configurator.tech не гарантирует прибыль, выручку, срок окупаемости или оценку бизнеса.</p>
+      </div>
+    </div>
+    <div class="sheet-foot">
+      <div class="chips">
+        <span class="tag amber">7% Strategic Participation Right</span>
+        <span class="tag">Capital Plan</span><span class="tag">Board oversight</span><span class="tag">Monthly reporting</span>
+      </div>
+      <span class="tag blue">Целевой ориентир: $1M продаж в месяц — цель, не гарантия</span>
+    </div>
+  </article>
+</section>
+<section id="programs" class="programs">
+  <div class="wrap">
+    <p class="eyebrow rv">Партнёрские программы</p>
+    <h2 class="rv">Для фабрик, которым нужны заказы, а не система</h2>
+    <p class="lead rv" style="margin-top:18px">Производителю не обязательно покупать Level 3 или Level 2. Он может пройти аудит, подключить свободные мощности и выполнять заказы из каталога Configurator.tech.</p>
+
+    <div class="prog-grid">
+      <div class="prog rv" id="prog-catalog">
+        <span class="tag blue">Партнёрская модель</span>
+        <h3 style="margin-top:14px">Catalog Sales Program</h3>
+        <p>Configurator.tech создаёт или приобретает цифровой продукт, ведёт маркетинг и продажи, принимает заказ и назначает производителя. Фабрика производит и отправляет изделие в утверждённый QA-центр.</p>
+
+        <div class="split">
+          <div class="split-bar" role="img" aria-label="Распределение выручки: производитель 55%, Configurator.tech 30%, BeeGraphy 15%">
+            <i class="s55">55%</i><i class="s30">30%</i><i class="s15">15%</i>
+          </div>
+          <div class="split-key">
+            <span><b style="background:var(--plot)"></b>Производитель</span>
+            <span><b style="background:#3F4A55"></b>Configurator.tech</span>
+            <span><b style="background:var(--amber)"></b>BeeGraphy</span>
+          </div>
+        </div>
+
+        <p style="margin-top:18px;font-size:14.5px">Налоги, платёжные комиссии, доставка, монтаж и упаковка рассчитываются отдельно по Transaction Economics Schedule. Товар уходит покупателю только после статуса <span class="mono" style="color:var(--plot)">QA Approved</span>.</p>
+        <p style="font-size:13.5px;color:var(--slate);margin:0">Программа не гарантирует минимальный объём заказов, эксклюзивную территорию или фиксированную загрузку.</p>
+      </div>
+
+      <div class="prog rv">
+        <span class="tag blue">Маршрут заказа</span>
+        <h3 style="margin-top:14px">Обязательный путь изделия</h3>
+        <p>Производитель не отправляет продукцию напрямую покупателю там, где действует QA-инфраструктура Configurator.tech.</p>
+        <ol class="steps">
+          <li>Заказ покупателя и проверка конфигурации</li>
+          <li>Назначение подходящего производителя</li>
+          <li>Производство по цифровому паспорту заказа</li>
+          <li>Независимый контроль в Quality Control Center</li>
+          <li>Финальная упаковка и доставка покупателю</li>
+        </ol>
+        <p style="margin-top:18px;font-size:14.5px">Фабрика получает доступ к утверждённым продуктам, производственную документацию, стандартизированный order flow и рейтинг, влияющий на маршрутизацию заказов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="process" class="process">
+  <div class="wrap">
+    <p class="eyebrow rv">Корпоративное внедрение</p>
+    <h2 class="rv">Пятнадцать этапов до операционной передачи</h2>
+    <p class="lead rv" style="margin-top:18px">Порядок этапов имеет значение: производственная валидация невозможна до аудита оборудования, а приёмка — до пилотной эксплуатации. Оплата привязывается к принятым результатам.</p>
+    <div class="proc-grid rv">
+      <ol style="display:contents">
+        <li><span class="proc-num">01</span>Business and Manufacturing Assessment</li>
+        <li><span class="proc-num">02</span>Product Portfolio Selection</li>
+        <li><span class="proc-num">03</span>Technology and Machine Audit</li>
+        <li><span class="proc-num">04</span>Business Case &amp; ROI Baseline</li>
+        <li><span class="proc-num">05</span>Scope of Work Approval</li>
+        <li><span class="proc-num">06</span>Parametric Architecture</li>
+        <li><span class="proc-num">07</span>Manufacturing Logic Development</li>
+        <li><span class="proc-num">08</span>Configurator Deployment</li>
+        <li><span class="proc-num">09</span>Pricing and BOM/BOS Setup</li>
+        <li><span class="proc-num">10</span>Production Output Configuration</li>
+        <li><span class="proc-num">11</span>Physical Manufacturing Validation</li>
+        <li><span class="proc-num">12</span>Team Training</li>
+        <li><span class="proc-num">13</span>Pilot Operation</li>
+        <li><span class="proc-num">14</span>Four-Level Acceptance</li>
+        <li><span class="proc-num">15</span>Operational Handover</li>
+      </ol>
+    </div>
+
+    <div class="notice rv">
+      <h4>Важное уведомление</h4>
+      <p>Template Model временно исключён из текущего публичного предложения. Архитектура, правила лицензирования, производственная переносимость и модель коммерческого использования готовых цифровых активов находятся на пересмотре. После утверждения новой архитектуры Template Model может вернуться как отдельное предложение.</p>
+    </div>
+  </div>
+</section>
+
+<section id="request" class="cta">
+  <div class="wrap">
+    <p class="eyebrow on-dark">Заявка</p>
+    <h2>Спецификация уже собрана</h2>
+    <p class="lead">Итог подбора переносится сюда автоматически. Финальный объём, сроки, оборудование, интеграции и критерии приёмки фиксируются после Business and Manufacturing Assessment — заявка нужна, чтобы его назначить.</p>
+
+    <div class="form-grid">
+      <div class="fpane">
+        <h4>Спецификация подбора</h4>
+        <pre class="spec" id="spec"><span class="k">Rev.</span> —
+<span class="k">Решение</span> не выбрано
+
+Задайте три параметра в подборе
+наверху страницы, и спецификация
+появится здесь.</pre>
+        <button type="button" class="btn ghost" id="copySpec" style="margin-top:16px">Скопировать спецификацию</button>
+      </div>
+
+      <div class="fpane">
+        <h4>Контакты</h4>
+        <div class="form-row">
+          <div class="field"><label for="f-company">Компания</label><input id="f-company" type="text" autocomplete="organization"></div>
+          <div class="field"><label for="f-name">Контактное лицо</label><input id="f-name" type="text" autocomplete="name"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="f-phone">Телефон</label><input id="f-phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="f-note">Продукт, оборудование, объём заказов</label><textarea id="f-note"></textarea></div>
+        <div class="form-actions">
+          <button type="button" class="btn" id="send">Отправить заявку</button>
+          <a class="btn ghost" href="#top">Изменить подбор</a>
+        </div>
+        <p class="fmsg" id="fmsg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Configurator.tech · Powered by BeeGraphy</span>
+    <span>Software-Defined Manufacturing</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var PKG = {
+    standard:{
+      name:"Standard Model", price:"$1,900 – $8,800+", scale:"1 параметрическая модель",
+      result:"Цифровая модель продукта с конфигуратором, расчётом стоимости, BOM/BOS и производственными файлами.",
+      next:"Пришлите чертежи и диапазоны изменений одного изделия — вернём Scope of Work и стоимость модели.",
+      node:"standard", href:"#standard", card:"standard"
+    },
+    level3:{
+      name:"Level 3 — Digital Product Line Platform", price:"$250,000", scale:"до 30 моделей · одна категория",
+      result:"Рабочий цифровой контур направления: от конфигурации покупателем до контролируемого производственного выпуска.",
+      next:"Business and Manufacturing Assessment по выбранному направлению: продукты, оборудование, ROI Baseline.",
+      node:"level3", href:"#level3", card:"level3"
+    },
+    level2:{
+      name:"Level 2 — Digital Manufacturing OS", price:"$900,000", scale:"до 120 моделей · до 2 интеграций",
+      result:"Единая среда для каталога, продаж, дилеров, заказов и производственной подготовки предприятия.",
+      next:"Enterprise Discovery: каталог, дилеры, ERP и CRM, площадки, Integration Scope.",
+      node:"level2", href:"#level2", card:"level2"
+    },
+    level1:{
+      name:"Level 1 — Business Launch", price:"$3,000,000 + 7% equity", scale:"до 120 моделей · sales support до 24 мес.",
+      result:"Новая цифровая производственная компания: продукт, технология, производство, команда и продажи.",
+      next:"Strategic Assessment: рынок, продуктовая стратегия, Capital Plan, governance.",
+      node:"level1", href:"#level1", card:"level1"
+    },
+    catalog:{
+      name:"Catalog Sales Program", price:"55% выручки производителю", scale:"без вложений в цифровую систему",
+      result:"Заказы на готовые продукты каталога. Маркетинг, продажи и QA — на стороне Configurator.tech.",
+      next:"Аудит производственной инфраструктуры и тестовое изделие до активации.",
+      node:null, href:"#programs", card:"prog-catalog"
+    }
+  };
+
+  var LABEL = {
+    scope:{product:"один продукт", category:"одна категория продуктов", portfolio:"основной ассортимент", new:"продукта ещё нет"},
+    role:{maker:"производитель со своим продуктом", enterprise:"предприятие с дилерской сетью", investor:"инвестор или предприниматель", capacity:"фабрика со свободными мощностями"},
+    ready:{pilot:"проверить, ничего не ломая", direction:"перестроить одно направление", core:"перестроить основные процессы", greenfield:"строить процессы с нуля"}
+  };
+
+  var state = {scope:null, role:null, ready:null};
+  var revIndex = -1, lastKey = null, lastSig = null, log = [];
+
+  function revName(i){
+    var s = "", n = i;
+    do { s = String.fromCharCode(65 + (n % 26)) + s; n = Math.floor(n / 26) - 1; } while (n >= 0);
+    return s;
+  }
+
+  function decide(s, r, k){
+    var flags = [];
+
+    if (r === "capacity") {
+      if (s === "new") flags.push("Продукта ещё нет — и он не нужен: каталог даёт готовые к производству изделия, вы подключаете мощности.");
+      if (s === "portfolio" || k === "core" || k === "greenfield") flags.push("Готовность менять процессы выше, чем требует программа. После первых заказов каталога своё направление можно оцифровать через Level 3.");
+      return {key:"catalog", flags:flags};
+    }
+
+    if (s === "new") {
+      if (k === "pilot") flags.push("Конфигурация вне утверждённого диапазона: новый бизнес при нежелании менять процессы. Level 1 строит процессы с нуля — без этого запуск не работает.");
+      if (r === "maker") flags.push("Действующему производителю Level 1 подходит, когда новое направление выделяется в отдельную компанию, а не встраивается в текущую.");
+      return {key:"level1", flags:flags};
+    }
+
+    if (r === "investor") {
+      flags.push("Запуск новой компании — это Level 1: $3,000,000 + 7% equity. Ниже — уровень для инвестиции в уже существующий продукт или ассортимент.");
+      if (s === "product") return {key:"standard", flags:flags};
+      if (s === "category") return {key:"level3", flags:flags};
+      return {key:"level2", flags:flags};
+    }
+
+    if (s === "product") {
+      if (k === "core" || k === "greenfield") flags.push("Готовность перестроить процессы выше выбранного масштаба. Level 3 использует её полностью, одна модель — только частично.");
+      if (r === "enterprise") flags.push("Дилерские цены и мультиканальные продажи в отдельную модель не входят — это контур Level 2.");
+      return {key:"standard", flags:flags};
+    }
+
+    if (s === "category") {
+      if (k === "pilot") flags.push("Level 3 требует изменения процесса выбранного направления. Если менять пока ничего нельзя, начните со Standard Model на одном изделии.");
+      if (r === "enterprise") flags.push("Дилерские Price Books, централизованное ценообразование и интеграции входят в Level 2, а не в Level 3.");
+      return {key:"level3", flags:flags};
+    }
+
+    if (k === "pilot") {
+      return {key:"level3", flags:["Конфигурация вне утверждённого диапазона: весь ассортимент при минимальной готовности менять процессы. Level 3 даёт контролируемый первый шаг с переходом на Level 2 позже."]};
+    }
+    if (k === "direction") {
+      flags.push("Level 2 объединяет несколько направлений и требует перестройки основных процессов. Если готовы изменить только одно направление, Level 3 даёт результат быстрее и дешевле.");
+    }
+    return {key:"level2", flags:flags};
+  }
+
+  var el = {
+    progress:document.getElementById("progress"), rev:document.getElementById("rev"),
+    empty:document.getElementById("roEmpty"), body:document.getElementById("roBody"),
+    name:document.getElementById("roName"), price:document.getElementById("roPrice"),
+    scale:document.getElementById("roScale"), result:document.getElementById("roResult"),
+    next:document.getElementById("roNext"), flags:document.getElementById("roFlags"),
+    link:document.getElementById("roLink"), log:document.getElementById("roLog"),
+    spec:document.getElementById("spec"), scaleCap:document.getElementById("scaleCap"),
+    fmsg:document.getElementById("fmsg")
+  };
+
+  function highlight(pkg){
+    ["standard","level3","level2","level1"].forEach(function(id){
+      var n = document.getElementById("node-" + id), m = document.getElementById("m-" + id);
+      var on = pkg && pkg.node === id;
+      if (n) n.classList.toggle("active", !!on);
+      if (m) m.classList.toggle("active", !!on);
+    });
+    document.querySelectorAll(".sheet, .prog").forEach(function(c){ c.classList.remove("picked"); });
+    if (pkg) {
+      var card = document.getElementById(pkg.card);
+      if (card) card.classList.add("picked");
+    }
+  }
+
+  function render(){
+    var done = (state.scope ? 1 : 0) + (state.role ? 1 : 0) + (state.ready ? 1 : 0);
+    el.progress.textContent = "Задано " + done + " из 3";
+    if (done < 3) { el.empty.style.display = "flex"; el.body.classList.remove("on"); return; }
+
+    var out = decide(state.scope, state.role, state.ready);
+    var pkg = PKG[out.key];
+    var sig = state.scope + "|" + state.role + "|" + state.ready;
+
+    if (sig !== lastSig) {
+      revIndex++;
+      lastSig = sig;
+      lastKey = out.key;
+      log.unshift({rev:revName(revIndex), name:pkg.name});
+      if (log.length > 3) log.pop();
+    }
+
+    el.empty.style.display = "none";
+    el.body.classList.add("on");
+    el.rev.textContent = "Rev. " + revName(revIndex);
+    el.name.textContent = pkg.name;
+    el.price.textContent = pkg.price;
+    el.scale.textContent = pkg.scale;
+    el.result.textContent = pkg.result;
+    el.next.textContent = pkg.next;
+    el.link.setAttribute("href", pkg.href);
+
+    el.flags.innerHTML = "";
+    out.flags.forEach(function(f){
+      var d = document.createElement("div");
+      d.className = "ro-flag";
+      d.textContent = f;
+      el.flags.appendChild(d);
+    });
+
+    el.log.innerHTML = "История ревизий<br>" + log.map(function(r){
+      return "Rev. " + r.rev + " &nbsp;·&nbsp; <b>" + r.name + "</b>";
+    }).join("<br>");
+
+    highlight(pkg);
+    el.scaleCap.innerHTML = pkg.node
+      ? "Rev. " + revName(revIndex) + " · рекомендовано: <b>" + pkg.name + "</b>"
+      : "Rev. " + revName(revIndex) + " · <b>Catalog Sales Program</b> — партнёрская модель вне шкалы внедрения";
+
+    el.spec.innerHTML =
+      '<span class="k">Rev.</span> ' + revName(revIndex) + "\n" +
+      '<span class="k">Решение</span> ' + pkg.name + "\n" +
+      '<span class="k">Стоимость</span> ' + pkg.price + "\n" +
+      '<span class="k">Масштаб</span> ' + pkg.scale + "\n\n" +
+      '<span class="k">P1 Цифровизуем</span> ' + LABEL.scope[state.scope] + "\n" +
+      '<span class="k">P2 Профиль</span> ' + LABEL.role[state.role] + "\n" +
+      '<span class="k">P3 Готовность</span> ' + LABEL.ready[state.ready] + "\n\n" +
+      '<span class="k">Следующий шаг</span>\n' + pkg.next +
+      (out.flags.length ? "\n\n" + '<span class="k">Замечания подбора</span>\n· ' + out.flags.join("\n· ") : "");
+  }
+
+  document.querySelectorAll(".opts").forEach(function(group){
+    var param = group.getAttribute("data-param");
+    group.addEventListener("click", function(e){
+      var b = e.target.closest(".opt");
+      if (!b) return;
+      state[param] = b.getAttribute("data-v");
+      group.querySelectorAll(".opt").forEach(function(o){
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      render();
+    });
+  });
+
+  document.querySelectorAll(".dl-node").forEach(function(n){
+    var go = n.getAttribute("data-go");
+    n.addEventListener("click", function(){ location.hash = go; });
+    n.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); location.hash = go; } });
+  });
+
+  function specText(){
+    return el.spec.textContent;
+  }
+
+  document.getElementById("toForm").addEventListener("click", function(){
+    document.getElementById("request").scrollIntoView({behavior:"smooth", block:"start"});
+    el.spec.classList.remove("flash");
+    void el.spec.offsetWidth;
+    el.spec.classList.add("flash");
+  });
+
+  document.getElementById("copySpec").addEventListener("click", function(){
+    var t = specText();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      el.fmsg.className = ok ? "fmsg" : "fmsg warn";
+      el.fmsg.textContent = ok ? "Спецификация скопирована" : "Скопировать не удалось — выделите текст спецификации вручную";
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(t).then(function(){
+        el.fmsg.className = "fmsg";
+        el.fmsg.textContent = "Спецификация скопирована";
+      }).catch(fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  document.getElementById("send").addEventListener("click", function(){
+    var company = document.getElementById("f-company").value.trim();
+    var name = document.getElementById("f-name").value.trim();
+    var email = document.getElementById("f-email").value.trim();
+    var phone = document.getElementById("f-phone").value.trim();
+    var note = document.getElementById("f-note").value.trim();
+
+    if (!email) {
+      el.fmsg.className = "fmsg warn";
+      el.fmsg.textContent = "Укажите email — без него мы не сможем ответить";
+      document.getElementById("f-email").focus();
+      return;
+    }
+    if (lastKey === null) {
+      el.fmsg.className = "fmsg warn";
+      el.fmsg.textContent = "Сначала задайте три параметра в подборе наверху страницы";
+      return;
+    }
+
+    var body = specText() + "\n\n— — —\nКомпания: " + company + "\nКонтактное лицо: " + name +
+               "\nEmail: " + email + "\nТелефон: " + phone + "\n\nКомментарий:\n" + note;
+    var subject = "Заявка · " + PKG[lastKey].name + " · Rev. " + revName(revIndex);
+    window.location.href = "mailto:hello@configurator.tech?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    el.fmsg.className = "fmsg";
+    el.fmsg.textContent = "Письмо сформировано — проверьте почтовый клиент";
+  });
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = document.querySelectorAll(".rv");
+  if (reduce || !("IntersectionObserver" in window)) {
+    items.forEach(function(x){ x.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, {rootMargin:"0px 0px -8% 0px", threshold:0.08});
+    items.forEach(function(x){ io.observe(x); });
+  }
+})();
+</script>
+</body>
+</html>
